@@ -1,0 +1,4 @@
+import { business, nav } from "../site-config";
+import Link from "next/link";
+
+export function Footer() { return <footer><div className="shell footer-grid"><div><Link className="brand footer-brand" href="/"><span className="brand-glass" aria-hidden="true">🍸</span><span className="brand-lockup"><b>Viva</b><small>Party Co.</small></span></Link><p>Rentals that bring the fiesta.<br />Frozen drink machines across DFW.</p></div><div><strong>Explore</strong>{nav.slice(1).map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div><div><strong>Get in touch</strong><a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a><a href={`sms:${business.phoneHref}`}>Text Viva</a><span>{business.serviceArea}</span></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Viva Party Co.</span><span>Equipment rental only · Alcohol not provided</span></div></footer>; }
