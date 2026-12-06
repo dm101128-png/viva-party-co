@@ -40,7 +40,19 @@ const worker = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    // This branch is an unlisted pre-launch preview. Keep both HTML and static
+    // assets out of search results; this is not an authentication boundary.
+    let response: Response;
+    if (url.pathname === "/robots.txt") {
+      response = new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
+    } else if (/\.(svg|jpg|jpeg|png|webp|ico|css|js|woff2?|txt)$/i.test(url.pathname)) {
+      response = await env.ASSETS.fetch(request);
+    } else {
+      response = await handler.fetch(request, env, ctx);
+    }
+    const previewResponse = new Response(response.body, response);
+    previewResponse.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return previewResponse;
   },
 };
 
